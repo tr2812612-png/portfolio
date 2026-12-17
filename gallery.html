@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Rumi Nishizawa | Portfolio</title>
+
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/script.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header" id="top">
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="メニューを開く"
+                aria-controls="site-menu"
+                aria-expanded="false"
+            >
+                <span class="menu-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="menu-label">Menu</span>
+            </button>
+
+            <nav class="menu" id="site-menu" aria-hidden="true" inert>
+                <button
+                    class="menu-close"
+                    type="button"
+                    aria-label="メニューを閉じる"
+                >
+                    <span class="close-icon" aria-hidden="true"></span>
+                    <span class="close-label">close</span>
+                </button>
+
+                <div class="menu-inner">
+                    <h2 class="menu-heading">
+                        <img src="images/1x/nav-title.png" alt="Link" />
+                    </h2>
+
+                    <ul class="menu-list">
+                        <li>
+                            <a class="menu-link" href="index.html">
+                                <img src="images/1x/nav-top.png" alt="Top" />
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="gallery.html">
+                                <img
+                                    src="images/1x/nav-gallery.png"
+                                    alt="Gallery"
+                            /></a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="profile.html">
+                                <img
+                                    src="images/1x/nav-profile.png"
+                                    alt="Profile"
+                            /></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="gallery">
+                <h2>Gallery</h2>
+                <p>（自主制作）</p>
+                <!-- aタグをつけて作ったwebサイトに飛べるようにするのと
+                 ホバーして画像がふわっと動くように -->
+                <div class="gallery-item">
+                    <div class="img-box">
+                        <img src="images/1x/HP-plans.png" alt="website1" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <!-- aタグをつけて作ったwebサイトに飛べるようにするのと
+                 ホバーして画像がふわっと動くように -->
+                <div class="gallery-item">
+                    <div class="img-box">
+                        <img src="images/1x/HP-plans.png" alt="website2" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+            </section>
+
+            <section class="pop">
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+            </section>
+            <section class="about">
+                <!-- 右下に追従するAboutリンクボタン -->
+                <a href="#about" class="floating-about">
+                    <img src="images/1x/aboutpage-btn.png" alt="Aboutへ" />
+                </a>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__arch">
+                <img src="images/1x/fotter-line.png" alt="footerの線" />
+            </div>
+
+            <div class="footer__inner">
+                <nav class="footer__nav">
+                    <ul>
+                        <li><a href="index.html">Top</a></li>
+                        <li><a href="gallery.html">gallery</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                    </ul>
+                </nav>
+
+                <p class="footer__copy">
+                    <span>@2027</span>
+                    <span>Portfolio</span>
+                    <span>site</span>
+                </p>
+            </div>
+        </footer>
+
+        <!-- 別ページ遷移用ローディング画面 -->
+        <div id="page-transition" class="page-transition" aria-hidden="true">
+            <div class="transition-inner">
+                <div class="catfish-row">
+                    <img
+                        class="catfish-hop hop-1"
+                        src="images/namazu_5.png"
+                        alt="泳いでるなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-2"
+                        src="images/namazu_6.png"
+                        alt="大きな星のなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-3"
+                        src="images/namazu1.png"
+                        alt="星を見せてくるなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-4"
+                        src="images/namazu_3.png"
+                        alt="喜んでるなまずちゃん"
+                    />
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
