@@ -17,6 +17,14 @@ body {
     margin: 0;
     color: #111;
     font-family: sans-serif;
+    background: linear-gradient(
+        180deg,
+        #fdfbf8 0%,
+        #eef6fb 38%,
+        #f5eff9 72%,
+        #fdf6f2 100%
+    );
+    background-attachment: fixed;
 }
 /* ---------------
 header ---------------*/
@@ -677,6 +685,84 @@ footer ---------------*/
     }
     80% {
         transform: translateY(2px) scale(1.02, 0.98);
+    }
+}
+/* =========================================
+背景の流れ星
+========================================= */
+.shooting-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 5; /* 背景より上で、メニュー(30〜40)や追従ボタンより下 */
+    pointer-events: none; /* クリックやリンク操作を邪魔しない */
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff6b3;
+    box-shadow: 0 0 8px rgba(245, 200, 76, 0.85);
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+}
+
+/* 流れ星の光の尾っぽ */
+.star::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 70px;
+    height: 1.5px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(255, 246, 179, 0.85), transparent);
+}
+
+/* 1つ目：左上〜中央あたりへゆっくり流れる */
+.star--1 {
+    top: 8%;
+    left: 22%;
+    animation: shootingStar 7s ease-in infinite;
+    animation-delay: 0.5s;
+}
+
+/* 2つ目：少し右寄りから流れる */
+.star--2 {
+    top: 14%;
+    left: 65%;
+    animation: shootingStar 9s ease-in infinite;
+    animation-delay: 3.2s;
+}
+
+/* 3つ目：少し小さめで間をあけて流れる */
+.star--3 {
+    top: 4%;
+    left: 45%;
+    transform: scale(0.8) rotate(-35deg);
+    animation: shootingStar 11s ease-in infinite;
+    animation-delay: 6.5s;
+}
+
+@keyframes shootingStar {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-35deg);
+    }
+    10% {
+        opacity: 0.9;
+    }
+    24% {
+        opacity: 0;
+        transform: translate3d(-220px, 160px, 0) rotate(-35deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-220px, 160px, 0) rotate(-35deg);
     }
 }
 /* =========================================

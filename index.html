@@ -299,7 +299,16 @@
             </section>
 
             <section class="about">
-                <img src="images/1x/about-sp.webp" alt="自己紹介" />
+                <picture>
+                    <!-- PC（768px以上）で表示する画像 -->
+                    <source
+                        media="(min-width: 768px)"
+                        srcset="images/1x/pc-about.webp"
+                    />
+                    <!-- SP（768px未満）で表示する画像 -->
+                    <img src="images/1x/about-sp.webp" alt="自己紹介" />
+                </picture>
+
                 <!-- 右下に追従するAboutリンクボタン -->
                 <a href="profile.html" class="floating-about">
                     <img src="images/1x/aboutpage-btn.png" alt="Aboutへ" />
@@ -374,6 +383,12 @@
                     />
                 </div>
             </div>
+        </div>
+        <!-- 少量の流れ星用レイヤー（クリックやスクロールの邪魔をしない） -->
+        <div class="shooting-stars" aria-hidden="true">
+            <span class="star star--1"></span>
+            <span class="star star--2"></span>
+            <span class="star star--3"></span>
         </div>
     </body>
 </html>
