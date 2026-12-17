@@ -18,10 +18,11 @@ body {
     color: #111;
     font-family: sans-serif;
 }
-
+/* ---------------
+header ---------------*/
 .site-header {
     position: relative;
-    padding-bottom: 100px;
+    padding-bottom: 150px;
 }
 
 .hero img,
@@ -30,10 +31,11 @@ body {
     width: 90%; /* 画像を少し小さくする */
     max-width: 900px; /* 大きくなりすぎないよう上限を設定 */
     height: auto;
-    margin: 150px auto 0;
+    margin: 150px auto 30px;
 }
 
-/* 閉じている時のボタン：画面右上に表示 */
+/* ---------------
+メニューボタン ---------------*/
 .menu-button {
     position: fixed;
     top: 32px;
@@ -222,9 +224,8 @@ STORY ---------------*/
     width: 150px;
     height: auto;
     max-width: 100%;
+    padding-bottom: 0;
 }
-/* ---------------
-本を囲む親要素で中央寄せする ---------------*/
 .storybook-section {
     padding: 48px 16px;
 }
@@ -412,15 +413,12 @@ Gallery(POP含む) - ベース設定
         transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
         filter 0.35s ease;
 }
-/* =========================================
-   about
-========================================= */
+/* ---------------
+about ---------------*/
 .about {
-    padding-bottom: 180px;
+    padding-bottom: 50px;
 }
-/* =========================================
-   Aboutボタン（追従アイコン）
-========================================= */
+/* Aboutボタン（追従アイコン） */
 .floating-about {
     position: fixed;
     top: auto;
@@ -444,9 +442,8 @@ Gallery(POP含む) - ベース設定
 .floating-about:hover {
     transform: translateY(-4px);
 }
-/* =========================================
-   Footer（ベース：SP用・縦並び）
-========================================= */
+/* ---------------
+footer ---------------*/
 .footer {
     color: #1a1a1a;
     font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
@@ -475,7 +472,7 @@ Gallery(POP含む) - ベース設定
 .footer__nav ul {
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 40px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -652,9 +649,21 @@ Gallery(POP含む) - ベース設定
         transform: translateY(2px) scale(1.02, 0.98);
     }
 }
-/*---------------
-PC用設定（768px以上）：POPを横3列にする
---------------- */
+/* =========================================
+  Galleryページについて
+========================================= */
+.page-gallery .site-header {
+    padding-bottom: 0;
+}
+.page-gallery .gallery h2 {
+    margin-top: 0;
+}
+/* =========================================
+  Profileページについて
+========================================= */
+/* =========================================
+  PC用設定（768px以上）：POPを横3列にする
+========================================= */
 @media (min-width: 768px) {
     .gallery,
     .pop {
