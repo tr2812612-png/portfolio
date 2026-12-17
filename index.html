@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Rumi Nishizawa | Portfolio</title>
+
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/script.js" defer></script>
+    </head>
+
+    <body>
+        <header class="site-header" id="top">
+            <button
+                class="menu-button"
+                type="button"
+                aria-label="メニューを開く"
+                aria-controls="site-menu"
+                aria-expanded="false"
+            >
+                <span class="menu-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="menu-label">Menu</span>
+            </button>
+
+            <h1 class="hero">
+                <img src="images/sp-hero.png" alt="Rumi Nishizawa Portfolio" />
+            </h1>
+
+            <nav class="menu" id="site-menu" aria-hidden="true" inert>
+                <button
+                    class="menu-close"
+                    type="button"
+                    aria-label="メニューを閉じる"
+                >
+                    <span class="close-icon" aria-hidden="true"></span>
+                    <span class="close-label">close</span>
+                </button>
+
+                <div class="menu-inner">
+                    <h2 class="menu-heading">
+                        <img src="images/1x/nav-title.png" alt="Link" />
+                    </h2>
+
+                    <ul class="menu-list">
+                        <li>
+                            <a class="menu-link" href="index.html">
+                                <img src="images/1x/nav-top.png" alt="Top" />
+                            </a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="work.html">
+                                <img
+                                    src="images/1x/nav-gallery.png"
+                                    alt="Gallery"
+                            /></a>
+                        </li>
+                        <li>
+                            <a class="menu-link" href="profile.html">
+                                <img
+                                    src="images/1x/nav-profile.png"
+                                    alt="Profile"
+                            /></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <h2 class="story-title">
+                <img src="images/1x/story-title.png" alt="" />
+            </h2>
+            <section id="gallery" class="storybook-section">
+                <div class="storybook-wrap">
+                    <div class="book" id="storybook" aria-label="絵本ビューア">
+                        <!-- 1枚目のシート：表紙（表） / 2ページ目（裏） -->
+                        <article class="sheet" data-sheet="0">
+                            <div class="face face--front">
+                                <!-- 絵本画像を入れる場合は下のimgを有効にしてください -->
+                                <!-- <img src="images/book/page-01.jpg" alt="表紙" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">表紙</span>
+                                    <p>タイトル絵本の表紙</p>
+                                    <img
+                                        src="images/1x/test1p.png"
+                                        alt="テスト"
+                                    />
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-02.jpg" alt="2ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">2</span>
+                                    <p>左ページのイラスト</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2枚目のシート：3ページ目（表） / 4ページ目（裏） -->
+                        <article class="sheet" data-sheet="1">
+                            <div class="face face--front">
+                                <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">3</span>
+                                    <p>右ページのイラスト</p>
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">4</span>
+                                    <p>次の見開き・左ページ</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 3枚目のシート：5ページ目（表） / 6ページ目（裏） -->
+                        <article class="sheet" data-sheet="1">
+                            <div class="face face--front">
+                                <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">5</span>
+                                    <p>右ページのイラスト</p>
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">6</span>
+                                    <p>次の見開き・左ページ</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 4枚目のシート：7ページ目（表） / 8ページ目（裏） -->
+                        <article class="sheet" data-sheet="1">
+                            <div class="face face--front">
+                                <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">7</span>
+                                    <p>右ページのイラスト</p>
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">8</span>
+                                    <p>次の見開き・左ページ</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 5枚目のシート：9ページ目（表） / 10ページ目（裏） -->
+                        <article class="sheet" data-sheet="1">
+                            <div class="face face--front">
+                                <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">9</span>
+                                    <p>右ページのイラスト</p>
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">10</span>
+                                    <p>次の見開き・左ページ</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 6枚目のシート：11ページ目（表） / 裏表紙（裏） -->
+                        <article class="sheet" data-sheet="2">
+                            <div class="face face--front">
+                                <!-- <img src="images/book/page-05.jpg" alt="5ページ目" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">11</span>
+                                    <p>次の見開き・右ページ</p>
+                                </div>
+                            </div>
+                            <div class="face face--back">
+                                <!-- <img src="images/book/page-06.jpg" alt="裏表紙" /> -->
+                                <div class="placeholder-page">
+                                    <span class="page-num">裏表紙</span>
+                                    <p>おしまい</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="book-controls">
+                        <button
+                            type="button"
+                            class="book-btn"
+                            id="prevPage"
+                            disabled
+                        >
+                            前のページ
+                        </button>
+                        <span class="book-status" id="pageStatus">1 / 3</span>
+                        <button type="button" class="book-btn" id="nextPage">
+                            次のページ
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery">
+                <h2>Gallery</h2>
+                <p>（自主制作）</p>
+                <!-- aタグをつけて作ったwebサイトに飛べるようにするのと
+                 ホバーして画像がふわっと動くように -->
+                <div class="gallery-item">
+                    <div class="img-box">
+                        <img src="images/1x/HP-plans.png" alt="website1" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <!-- aタグをつけて作ったwebサイトに飛べるようにするのと
+                 ホバーして画像がふわっと動くように -->
+                <div class="gallery-item">
+                    <div class="img-box">
+                        <img src="images/1x/HP-plans.png" alt="website2" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+            </section>
+
+            <section class="pop">
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+                <div class="pop-item">
+                    <div class="pop-img">
+                        <img src="images/1x/prepare-img.png" alt="準備画像" />
+                    </div>
+                    <h3>タイトル</h3>
+                    <p>説明文<br /></p>
+                </div>
+            </section>
+
+            <section class="about">
+                <img src="images/about-sp.png" alt="自己紹介" />
+                <!-- 右下に追従するAboutリンクボタン -->
+                <a href="#about" class="floating-about">
+                    <img src="images/loading1.png" alt="Aboutへ" />
+                </a>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer__arch">
+                <img src="images/1x/fotter-line.png" alt="footerの線" />
+            </div>
+
+            <div class="footer__inner">
+                <!-- ナビゲーション（PCでは右、SPでは上に配置） -->
+                <nav class="footer__nav">
+                    <ul>
+                        <!-- 例：フッターやメニューのリンク -->
+                        <li><a href="index.html">Top</a></li>
+                        <li><a href="work.html">Work</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                    </ul>
+                </nav>
+
+                <!-- コピーライト（PCでは左、SPでは下に配置） -->
+                <p class="footer__copy">
+                    <span>@2027</span>
+                    <span>Portfolio</span>
+                    <span>site</span>
+                </p>
+            </div>
+        </footer>
+        <!-- ローディング画面 -->
+        <!-- ローディング画面 -->
+        <div id="loading-screen">
+            <div class="loading-content">
+                <!-- ナマズイラスト（ファイル名に合わせて src を確認してください） -->
+                <img
+                    class="loading-img float-anim"
+                    src="images/loding-img.png"
+                    alt=""
+                />
+                <!-- Loading... 画像 -->
+                <img
+                    class="loading-text float-anim"
+                    src="images/loading1.png"
+                    alt="Loading..."
+                />
+            </div>
+        </div>
+        <!-- 別ページ遷移用ローディング画面 -->
+        <div id="page-transition" class="page-transition" aria-hidden="true">
+            <div class="transition-inner">
+                <div class="catfish-row">
+                    <img
+                        class="catfish-hop hop-1"
+                        src="images/namazu_5.png"
+                        alt="泳いでるなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-2"
+                        src="images/namazu_6.png"
+                        alt="大きな星のなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-3"
+                        src="images/namazu1.png"
+                        alt="星を見せてくるなまずちゃん"
+                    />
+                    <img
+                        class="catfish-hop hop-4"
+                        src="images/namazu_3.png"
+                        alt="喜んでるなまずちゃん"
+                    />
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

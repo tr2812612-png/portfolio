@@ -1,0 +1,733 @@
+@charset "UTF-8";
+
+:root {
+    --menu-color: #f5c84c;
+    --menu-background: #fdfbf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #111;
+    font-family: sans-serif;
+}
+
+.site-header {
+    position: relative;
+    min-height: 100vh;
+}
+
+.hero img,
+.about img {
+    display: block;
+    width: 90%; /* 画像を少し小さくする */
+    max-width: 900px; /* 大きくなりすぎないよう上限を設定 */
+    height: auto;
+    margin: 250px auto 0; /* 上に余白を作って下げる */
+}
+
+/* 閉じている時のボタン：画面右上に表示 */
+.menu-button {
+    position: fixed;
+    top: 32px;
+    right: 28px;
+    left: auto;
+    z-index: 30;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 8px;
+    border: 0;
+    color: var(--menu-color);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.menu-lines {
+    display: grid;
+    gap: 8px;
+    width: 42px;
+}
+
+.menu-lines span {
+    display: block;
+    width: 42px;
+    height: 2px;
+    background: var(--menu-color);
+}
+
+.menu-label {
+    color: var(--menu-color);
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* メニューは最初は非表示。JSが is-open を付けると表示 */
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow-y: auto;
+    background: var(--menu-background);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.menu-inner {
+    width: min(380px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 90px 0 60px;
+}
+
+/* メニューを開いた時の close ボタン */
+.menu-close {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    color: var(--menu-color);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.close-icon {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 32px;
+}
+
+.close-icon::before,
+.close-icon::after {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 44px;
+    height: 2px;
+    background: currentColor;
+    content: "";
+}
+
+.close-icon::before {
+    transform: rotate(27deg);
+}
+
+.close-icon::after {
+    transform: rotate(-27deg);
+}
+
+.close-label {
+    color: var(--menu-color);
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Link画像 */
+.menu-heading {
+    margin: 0 0 38px;
+}
+
+.menu-heading img {
+    display: block;
+    width: 130px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* メニュー項目 */
+.menu-list {
+    display: grid;
+    gap: 62px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-link {
+    position: relative;
+    display: block;
+    padding: 0 8px 12px;
+    color: #111;
+    text-decoration: none;
+}
+
+/* 項目画像は加工せず、元の色で表示 */
+.menu-link img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 68px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* ホバー時に左から伸びる下線 */
+.menu-link::after {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    left: 8px;
+    height: 2px;
+    background: var(--menu-color);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+.menu-link:hover::after,
+.menu-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.menu-button:focus-visible,
+.menu-close:focus-visible,
+.menu-link:focus-visible {
+    outline: 2px solid var(--menu-color);
+    outline-offset: 5px;
+}
+
+/* ---------------
+STORY ---------------*/
+.story-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.story-title img {
+    width: 150px;
+    height: auto;
+    max-width: 100%;
+}
+/* ---------------
+本を囲む親要素で中央寄せする ---------------*/
+.storybook-section {
+    padding: 48px 16px;
+}
+
+.storybook-wrap {
+    /* 本の最大幅をここで調整（大きくしたい場合は 1100px などに変更） */
+    --book-max-width: 1100px;
+    width: min(100%, var(--book-max-width));
+    margin: 0 auto;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    /* 見開き全体の縦横比（例：3:2）。絵本の比率に合わせて調整してください */
+    aspect-ratio: 3 / 2;
+    perspective: 1800px;
+}
+
+/* 1枚ずつめくれるシート（右半分を基準に左辺を軸として回転） */
+.sheet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    cursor: pointer;
+}
+
+.sheet.is-flipped {
+    transform: rotateY(-180deg);
+}
+
+/* ページの表・裏 */
+.face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #fdfbf8;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.face--back {
+    transform: rotateY(180deg);
+}
+
+.face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 画像を入れるまでの仮表示用スタイル */
+.placeholder-page {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.page-num {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+.placeholder-page p {
+    margin: 0;
+    font-size: clamp(14px, 2vw, 22px);
+}
+
+/* 操作ボタン */
+.book-controls {
+    margin-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.book-btn {
+    padding: 10px 18px;
+    border: 1px solid #111;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+    background: #111;
+    color: #fff;
+}
+
+.book-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.book-status {
+    font-size: 14px;
+    min-width: 64px;
+    text-align: center;
+}
+.storybook-wrap {
+    padding-bottom: 100px;
+}
+/*---------------
+Gallery(POP含む) - ベース設定
+--------------- */
+.gallery,
+.pop {
+    padding: 40px 20px;
+}
+
+.gallery-item,
+.pop-item {
+    margin-bottom: 56px;
+}
+/* .pop-item {
+    text-align: center;
+} */
+.img-box,
+.pop-img {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    overflow: visible;
+    text-decoration: none;
+}
+
+.img-box img,
+.pop-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition:
+        transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        filter 0.35s ease;
+}
+
+/* ホバー時：ふわっと浮いて、画像の形（透過・角丸）に沿った影が出る */
+.img-box:hover img,
+.pop-img:hover img {
+    transform: translate(-5px, -5px);
+    filter: drop-shadow(6px 6px 12px rgba(245, 100, 120, 0.45));
+}
+
+.pop-item h3,
+.pop-item p {
+    margin-top: 8px;
+}
+.pop-img {
+    width: 70%; /* 画面幅の70%にする（もっと小さくしたい場合は 60% や 220px などに変更） */
+}
+
+.img-box img,
+.pop-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition:
+        transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        filter 0.35s ease;
+}
+/* =========================================
+   about
+========================================= */
+.about {
+    padding-bottom: 180px;
+}
+/* =========================================
+   Aboutボタン（追従アイコン）
+========================================= */
+/* =========================================
+   Aboutボタン（右上のMenuボタンと縦ライン・サイズ感を合わせる）
+========================================= */
+.floating-about {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: 28px;
+    bottom: 24px;
+    z-index: 25;
+    display: block;
+    width: 72px;
+    transition: transform 0.3s ease;
+}
+
+.floating-about img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+}
+
+.floating-about:hover {
+    transform: translateY(-4px);
+}
+/* =========================================
+   Footer（ベース：SP用・縦並び）
+========================================= */
+.footer {
+    color: #1a1a1a;
+    font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
+    padding: 40px 16px 30px;
+    text-align: center;
+}
+
+/* アーチ状の二重線 */
+.footer__arch {
+    display: block;
+    width: 100%;
+}
+.footer__arch img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* 縦並び（ナビが上、コピーライトが下） */
+.footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* ナビとコピーライトの間の余白 */
+}
+
+/* ナビゲーション（縦並び） */
+.footer__nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer__nav a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 24px;
+    transition: opacity 0.3s;
+}
+
+.footer__nav a:hover {
+    opacity: 0.6;
+}
+
+/* コピーライト */
+.footer__copy {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 12px;
+}
+/* ローディング画面全体 */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #dff4fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+/* 非表示になるときのクラス */
+#loading-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* PCでもSPでも必ず縦並び・中央揃えにする */
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+}
+
+/* 「Loading...」画像 */
+.loading-text {
+    display: block;
+    width: min(220px, 60vw);
+    height: auto;
+}
+
+/* ナマズちゃんの画像 */
+.loading-img {
+    display: block;
+    width: min(240px, 65vw);
+    height: auto;
+}
+
+/* ふわふわ上下に動くアニメーション */
+.float-anim {
+    animation: fuwafuwa 2.2s ease-in-out infinite;
+}
+
+@keyframes fuwafuwa {
+    0%,
+    100% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+/* =========================================
+   別ページ遷移用ローディング（ナマズ4体ぴょんぴょん）
+========================================= */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #dff4fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.75s ease,
+        visibility 0.75s ease;
+}
+
+.page-transition.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.transition-inner {
+    width: 100%;
+    max-width: 960px;
+    padding: 24px;
+}
+
+.catfish-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 5vw, 64px);
+    flex-wrap: nowrap;
+}
+
+.catfish-hop {
+    display: block;
+    width: clamp(64px, 16vw, 150px);
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* 遷移画面が表示されている間だけ左から順にぴょんぴょんさせる */
+.page-transition.is-active .catfish-hop {
+    animation: catfishPyon 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.page-transition.is-active .hop-1 {
+    animation-delay: 0s;
+}
+
+.page-transition.is-active .hop-2 {
+    animation-delay: 0.14s;
+}
+
+.page-transition.is-active .hop-3 {
+    animation-delay: 0.28s;
+}
+
+.page-transition.is-active .hop-4 {
+    animation-delay: 0.42s;
+}
+
+@keyframes catfishPyon {
+    0%,
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    20% {
+        transform: translateY(4px) scale(1.05, 0.94); /* 跳ねる直前のため */
+    }
+    50% {
+        transform: translateY(-22px) scale(0.97, 1.04); /* ぴょんと跳ぶ */
+    }
+    80% {
+        transform: translateY(2px) scale(1.02, 0.98);
+    }
+}
+/*---------------
+PC用設定（768px以上）：POPを横3列にする
+--------------- */
+@media (min-width: 768px) {
+    .gallery,
+    .pop {
+        padding: 50px 60px;
+    }
+
+    .gallery-item {
+        margin-bottom: 70px;
+    }
+
+    .img-box img {
+        width: 550px;
+        max-width: 100%;
+    }
+
+    .pop {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px 32px;
+        align-items: start;
+    }
+
+    .pop-item {
+        max-width: none;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .pop-img img {
+        max-width: 360px;
+    }
+
+    .floating-about {
+        top: auto;
+        left: auto;
+        right: 28px;
+        bottom: 32px;
+        width: 64px; /* PCでも大きすぎずバランスのよいサイズ */
+    }
+
+    .footer {
+        background-color: #f9f7f2; /* PC用の明るい背景色（白背景なら #ffffff や transparent に変更） */
+        color: #1a1a1a;
+        padding: 24px 40px 32px;
+        border-bottom: 1px solid #8c857b; /* PC画像下部の細い線 */
+        text-align: left;
+    }
+
+    /* PCではアーチ線を非表示 */
+    .footer__arch {
+        display: none;
+    }
+
+    /* 横並びにして左右逆転（左：コピーライト、右：ナビ） */
+    .footer__inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+
+    /* ナビゲーションを横並びに変更 */
+    .footer__nav ul {
+        flex-direction: row;
+        gap: 32px;
+    }
+
+    .footer__nav a {
+        font-size: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
