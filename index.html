@@ -27,10 +27,18 @@
             </button>
 
             <h1 class="hero">
-                <img
-                    src="images/1x/sp-hero.webp"
-                    alt="Rumi Nishizawa Portfolio"
-                />
+                <picture>
+                    <!-- PC（768px以上）で表示したい画像 -->
+                    <source
+                        media="(min-width: 768px)"
+                        srcset="images/1x/pc-hero.webp"
+                    />
+                    <!-- SP（768px未満）で表示する画像（デフォルト） -->
+                    <img
+                        src="images/1x/sp-hero.webp"
+                        alt="Rumi Nishizawa Portfolio"
+                    />
+                </picture>
             </h1>
 
             <nav class="menu" id="site-menu" aria-hidden="true" inert>
@@ -219,8 +227,16 @@
                     <div class="img-box">
                         <img src="images/1x/HP-plans.png" alt="website1" />
                     </div>
-                    <h3>タイトル</h3>
-                    <p>説明文<br /></p>
+                    <div class="gallery-text">
+                        <h3>タイトル</h3>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Dignissimos ea dolore deserunt. Libero nostrum
+                            eum quae exercitationem ea ipsa omnis, quasi non,
+                            aliquid sunt a? Dignissimos rem consectetur impedit
+                            fugiat.<br />
+                        </p>
+                    </div>
                 </div>
                 <!-- aタグをつけて作ったwebサイトに飛べるようにするのと
                  ホバーして画像がふわっと動くように -->
@@ -228,8 +244,16 @@
                     <div class="img-box">
                         <img src="images/1x/HP-plans.png" alt="website2" />
                     </div>
-                    <h3>タイトル</h3>
-                    <p>説明文<br /></p>
+                    <div class="gallery-text">
+                        <h3>タイトル</h3>
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Exercitationem facere maxime velit quia
+                            deserunt doloribus similique laborum qui
+                            perspiciatis, accusamus consectetur obcaecati, nihil
+                            error? Ullam labore ea alias mollitia vitae.<br />
+                        </p>
+                    </div>
                 </div>
             </section>
 
@@ -239,21 +263,38 @@
                         <img src="images/1x/prepare-img.png" alt="準備画像" />
                     </div>
                     <h3>タイトル</h3>
-                    <p>説明文<br /></p>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Sit excepturi ex libero consequuntur iure similique
+                        nihil quidem minus reiciendis nisi porro, deleniti
+                        mollitia totam nesciunt qui? Corrupti expedita et
+                        officiis.
+                    </p>
                 </div>
                 <div class="pop-item">
                     <div class="pop-img">
                         <img src="images/1x/prepare-img.png" alt="準備画像" />
                     </div>
                     <h3>タイトル</h3>
-                    <p>説明文<br /></p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing
+                        elit. Tenetur error deleniti ullam animi nisi, expedita
+                        id porro blanditiis ad maxime, labore, cumque
+                        repellendus sint dicta doloremque iusto atque natus
+                        soluta.
+                    </p>
                 </div>
                 <div class="pop-item">
                     <div class="pop-img">
                         <img src="images/1x/prepare-img.png" alt="準備画像" />
                     </div>
                     <h3>タイトル</h3>
-                    <p>説明文<br /></p>
+                    <p>
+                        Lorem ipsum dolor sit, amet consectetur adipisicing
+                        elit. Deleniti, magnam laborum dolores nisi sit unde
+                        minus. Maxime cum mollitia atque facere. Doloribus vero
+                        deleniti aut quidem amet eveniet velit atque!
+                    </p>
                 </div>
             </section>
 

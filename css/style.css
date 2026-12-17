@@ -31,7 +31,7 @@ header ---------------*/
     width: 90%; /* 画像を少し小さくする */
     max-width: 900px; /* 大きくなりすぎないよう上限を設定 */
     height: auto;
-    margin: 150px auto 30px;
+    margin: 150px auto;
 }
 
 /* ---------------
@@ -221,7 +221,7 @@ STORY ---------------*/
     width: 100%;
 }
 .story-title img {
-    width: 150px;
+    width: 200px;
     height: auto;
     max-width: 100%;
     padding-bottom: 0;
@@ -367,9 +367,6 @@ Gallery(POP含む) - ベース設定
 .pop-item {
     margin-bottom: 56px;
 }
-/* .pop-item {
-    text-align: center;
-} */
 .img-box,
 .pop-img {
     position: relative;
@@ -412,6 +409,39 @@ Gallery(POP含む) - ベース設定
     transition:
         transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
         filter 0.35s ease;
+}
+/* SP版（768px未満）：画像もタイトルも説明文も同じ 70% 幅の中に収める */
+.pop-item {
+    width: 70%;
+    margin: 0 0 56px;
+    text-align: left;
+}
+
+.pop-img {
+    display: block;
+    width: 100%;
+    max-width: none;
+}
+
+.pop-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pop-item h3 {
+    width: 100%;
+    margin: 12px 0 6px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.pop-item p {
+    width: 100%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
 }
 /* ---------------
 about ---------------*/
@@ -658,6 +688,12 @@ footer ---------------*/
 .page-gallery .gallery h2 {
     margin-top: 0;
 }
+.page-gallery .pop {
+    padding-bottom: 100px;
+}
+.page-gallery .about {
+    padding-bottom: 0;
+}
 /* =========================================
   Profileページについて
 ========================================= */
@@ -665,33 +701,116 @@ footer ---------------*/
   PC用設定（768px以上）：POPを横3列にする
 ========================================= */
 @media (min-width: 768px) {
+    .storybook-wrap {
+        --book-max-width: 780px;
+        max-width: var(--book-max-width);
+        padding-bottom: 80px;
+    }
+
+    /* 操作ボタンとの間隔も少し詰める場合 */
+    .book-controls {
+        margin-top: 48px;
+    }
     .gallery,
     .pop {
-        padding: 50px 60px;
+        width: 100%;
+        max-width: 1120px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 56px 40px;
+    }
+    /* 全体を程よく内側に寄せて縦ラインを揃える */
+    .gallery,
+    .pop {
+        padding-top: 24px;
     }
 
     .gallery-item {
-        margin-bottom: 70px;
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        margin-bottom: 88px;
     }
 
-    .img-box img {
-        width: 550px;
-        max-width: 100%;
+    /* 左側：画像 */
+    .gallery-item .img-box {
+        flex: 0 0 46%;
+        max-width: 520px;
     }
 
+    .gallery-item .img-box img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* 右側：タイトルと説明文のカラム */
+    .gallery-item .gallery-text {
+        flex: 1 1 0;
+        min-width: 0; /* Flex内でテキストが横にはみ出すのを防ぐ重要ポイント */
+    }
+
+    .gallery-item .gallery-text h3 {
+        margin: 0 0 12px;
+        font-size: 24px;
+        line-height: 1.5;
+    }
+
+    /* 説明文（p）をいいところで折り返す */
+    .gallery-item .gallery-text p {
+        margin: 0;
+        max-width: 44ch; /* ちょうどいい文字数で自然に折り返す */
+        line-height: 1.85;
+        overflow-wrap: anywhere;
+    }
+    /* 2つ目以降の gallery-item だけ左右を反転させる */
+    .gallery-item:nth-of-type(2n) {
+        flex-direction: row-reverse;
+    }
     .pop {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 40px 32px;
+        gap: 48px 32px;
         align-items: start;
     }
 
     .pop-item {
-        max-width: none;
-        margin-bottom: 0;
+        width: 100%;
+        margin: 0;
         text-align: left;
     }
+    .pop-img {
+        display: block;
+        width: 100%;
+        max-width: none;
+    }
 
+    .pop-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    /* SP版（768px未満）：タイトルと説明文も画像と同じ 70% 幅に収める */
+    .pop-item h3,
+    .pop-item p {
+        width: 70%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .pop-item h3 {
+        width: 100%;
+        margin: 14px 0 6px;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .pop-item p {
+        width: 100%;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
     .about img {
         display: block;
         width: 100%;
@@ -707,19 +826,17 @@ footer ---------------*/
     }
 
     .footer {
-        background-color: #f9f7f2; /* PC用の明るい背景色（白背景なら #ffffff や transparent に変更） */
+        background-color: #f9f7f2;
         color: #1a1a1a;
         padding: 24px 40px 32px;
-        border-bottom: 1px solid #8c857b; /* PC画像下部の細い線 */
+        border-bottom: 1px solid #8c857b;
         text-align: left;
     }
 
-    /* PCではアーチ線を非表示 */
     .footer__arch {
         display: none;
     }
 
-    /* 横並びにして左右逆転（左：コピーライト、右：ナビ） */
     .footer__inner {
         max-width: 1200px;
         margin: 0 auto;
@@ -729,7 +846,6 @@ footer ---------------*/
         gap: 0;
     }
 
-    /* ナビゲーションを横並びに変更 */
     .footer__nav ul {
         flex-direction: row;
         gap: 32px;
@@ -739,6 +855,9 @@ footer ---------------*/
         font-size: 16px;
     }
 }
+/* =========================================
+  Profileページについて
+========================================= */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
