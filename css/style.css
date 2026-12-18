@@ -928,6 +928,16 @@ footer ---------------*/
   PC用設定（768px以上）：POPを横3列にする
 ========================================= */
 @media (min-width: 768px) {
+    .hero {
+        margin: 0;
+    }
+
+    .hero img,
+    .hero .hero-img {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
     .storybook-wrap {
         --book-max-width: 780px;
         max-width: var(--book-max-width);
@@ -1058,18 +1068,14 @@ footer ---------------*/
     }
 
     .footer {
-        background-color: transparent;
-        color: #1a1a1a;
-        padding: 32px 40px 40px;
-        text-align: left;
+        padding: 32px 0 40px;
     }
 
-    /* アーチ線：SPと同じくらいの横幅に揃えて、上下にゆとりを作る */
     .footer__arch {
         display: block;
         width: 100%;
-        max-width: 1040px; /* 広がりすぎ防止（SP感に近づけるなら 900px〜1040px くらい） */
-        margin: 0 auto 36px;
+        max-width: none;
+        margin: 0 0 36px;
         padding-bottom: 100px;
     }
 
@@ -1079,25 +1085,14 @@ footer ---------------*/
         height: auto;
     }
 
-    /* ナビとコピーライトは横並びのまま */
     .footer__inner {
         max-width: 1200px;
         margin: 0 auto;
+        padding: 0 40px;
         flex-direction: row-reverse;
         justify-content: space-between;
         align-items: center;
         gap: 24px;
-    }
-
-    .footer__nav ul {
-        flex-direction: row;
-        gap: 40px;
-    }
-
-    /* ナビ文字を大きくする */
-    .footer__nav a {
-        font-size: 20px; /* もう少し大きくしたいなら 22px〜24px に */
-        letter-spacing: 0.04em;
     }
 }
 /* =========================================
