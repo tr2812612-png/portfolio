@@ -262,3 +262,23 @@
         hideTransition();
     });
 })();
+// js/script.js に追記
+(() => {
+    const floatingAbout = document.querySelector(".floating-about");
+    const footer = document.querySelector("footer.footer");
+    if (!floatingAbout || !footer) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                floatingAbout.classList.toggle(
+                    "is-hidden",
+                    entry.isIntersecting,
+                );
+            });
+        },
+        { rootMargin: "0px 0px 40px 0px", threshold: 0 },
+    );
+
+    observer.observe(footer);
+})();

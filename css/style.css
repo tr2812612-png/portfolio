@@ -451,6 +451,51 @@ Gallery(POP含む) - ベース設定
     line-height: 1.75;
     overflow-wrap: anywhere;
 }
+.gallery-more {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0 56px;
+}
+
+.gallery-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border: 1.5px solid #e2b642;
+    border-radius: 999px;
+    background: rgba(253, 251, 248, 0.88);
+    color: #3a3147;
+    font-family:
+        "Cormorant Garamond", "YuMincho", "Hiragino Mincho ProN", serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(170, 155, 205, 0.18);
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.gallery-btn::after {
+    content: "→";
+    font-family: sans-serif;
+    font-size: 16px;
+    transition: transform 0.25s ease;
+}
+
+.gallery-btn:hover,
+.gallery-btn:focus-visible {
+    transform: translateY(-2px);
+    background: #fdf6e2;
+    box-shadow: 0 10px 22px rgba(245, 200, 76, 0.28);
+}
+
+.gallery-btn:hover::after,
+.gallery-btn:focus-visible::after {
+    transform: translateX(4px);
+}
 /* ---------------
 about ---------------*/
 .about {
@@ -466,7 +511,9 @@ about ---------------*/
     z-index: 25;
     display: block;
     width: 96px;
-    transition: transform 0.3s ease;
+    transition:
+        opacity 0.25s ease,
+        transform 0.3s ease;
 }
 
 .floating-about img {
@@ -479,6 +526,11 @@ about ---------------*/
 
 .floating-about:hover {
     transform: translateY(-4px);
+}
+.floating-about.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
 }
 /* ---------------
 footer ---------------*/
@@ -542,63 +594,111 @@ footer ---------------*/
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    background-color: #dff4fa;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
-
+    background: linear-gradient(180deg, #fdfbf8 0%, #eef6fb 48%, #f5eff9 100%);
     opacity: 1;
     visibility: visible;
     transition:
         opacity 0.8s ease,
         visibility 0.8s ease;
 }
-
-/* 非表示になるときのクラス */
 #loading-screen.is-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
-
-/* PCでもSPでも必ず縦並び・中央揃えにする */
 .loading-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     padding: 24px;
     text-align: center;
 }
-
-/* 「Loading...」画像 */
-.loading-text {
-    display: block;
-    width: min(220px, 60vw);
+.loading-img.float-anim {
+    order: 1;
+    width: min(210px, 56vw);
     height: auto;
+    animation:
+        loadingFloat 3s ease-in-out infinite,
+        namazuFade 2.8s ease-in-out infinite;
+}
+.loading-img.float-anim {
+    width: min(210px, 56vw);
+    animation: loadingFloat 3s ease-in-out infinite;
 }
 
-/* ナマズちゃんの画像 */
-.loading-img {
+.loading-caption {
+    order: 2;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #5c5368;
+    font-family:
+        "Cormorant Garamond", "YuMincho", "Hiragino Mincho ProN", serif;
+    font-size: clamp(16px, 2.2vw, 20px);
+    letter-spacing: 0.16em;
+}
+
+/* ％の丸の代わりに、小さな星・しずくが順番にじんわり光る */
+.loading-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.loading-dots i {
     display: block;
-    width: min(240px, 65vw);
-    height: auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #f5c84c;
+    box-shadow: 0 0 8px rgba(245, 200, 76, 0.75);
+    opacity: 0.25;
+    animation: starGlow 1.6s ease-in-out infinite;
 }
 
-/* ふわふわ上下に動くアニメーション */
-.float-anim {
-    animation: fuwafuwa 2.2s ease-in-out infinite;
+.loading-dots i:nth-child(2) {
+    animation-delay: 0.25s;
 }
 
-@keyframes fuwafuwa {
+.loading-dots i:nth-child(3) {
+    animation-delay: 0.5s;
+}
+@keyframes namazuFade {
     0%,
     100% {
-        transform: translateY(0px) rotate(-2deg);
+        opacity: 0.35;
     }
     50% {
-        transform: translateY(-12px) rotate(2deg);
+        opacity: 1;
+    }
+}
+@keyframes loadingFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes starGlow {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
     }
 }
 /* =========================================
@@ -693,59 +793,100 @@ footer ---------------*/
 .shooting-stars {
     position: fixed;
     inset: 0;
-    z-index: 5; /* 背景より上で、メニュー(30〜40)や追従ボタンより下 */
-    pointer-events: none; /* クリックやリンク操作を邪魔しない */
+    z-index: 20; /* メニュー(30〜40)や追従ボタン(25)より下 */
+    pointer-events: none;
     overflow: hidden;
 }
 
 .star {
     position: absolute;
-    top: -20px;
-    left: 0;
-    width: 3px;
-    height: 3px;
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
-    background: #fff6b3;
-    box-shadow: 0 0 8px rgba(245, 200, 76, 0.85);
+    background: #ffffff;
+    box-shadow:
+        0 0 7px rgba(255, 255, 255, 0.95),
+        0 0 16px rgba(195, 205, 248, 0.75);
     opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(-35deg);
+    transform: translate3d(0, 0, 0) rotate(-32deg);
+    will-change: transform, opacity;
 }
 
-/* 流れ星の光の尾っぽ */
 .star::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 100%;
-    width: 70px;
+    width: 64px;
     height: 1.5px;
     transform: translateY(-50%);
-    background: linear-gradient(90deg, rgba(255, 246, 179, 0.85), transparent);
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(215, 220, 250, 0.35) 60%,
+        transparent 100%
+    );
 }
 
-/* 1つ目：左上〜中央あたりへゆっくり流れる */
+/* 6個それぞれ位置・速さ・タイミングをずらす */
 .star--1 {
-    top: 8%;
-    left: 22%;
-    animation: shootingStar 7s ease-in infinite;
-    animation-delay: 0.5s;
+    top: 6%;
+    left: 18%;
+    animation: shootingStar 7.5s ease-in infinite;
+    animation-delay: 0.2s;
 }
 
-/* 2つ目：少し右寄りから流れる */
 .star--2 {
-    top: 14%;
-    left: 65%;
-    animation: shootingStar 9s ease-in infinite;
-    animation-delay: 3.2s;
+    top: 12%;
+    left: 52%;
+    animation: shootingStar 9.2s ease-in infinite;
+    animation-delay: 1.9s;
 }
 
-/* 3つ目：少し小さめで間をあけて流れる */
 .star--3 {
-    top: 4%;
-    left: 45%;
-    transform: scale(0.8) rotate(-35deg);
-    animation: shootingStar 11s ease-in infinite;
-    animation-delay: 6.5s;
+    top: 9%;
+    left: 82%;
+    animation: shootingStar 8.4s ease-in infinite;
+    animation-delay: 3.6s;
+}
+
+.star--4 {
+    top: 28%;
+    left: 34%;
+    animation: shootingStar 10.8s ease-in infinite;
+    animation-delay: 5.1s;
+}
+
+.star--5 {
+    top: 36%;
+    left: 76%;
+    animation: shootingStar 11.6s ease-in infinite;
+    animation-delay: 6.8s;
+}
+
+.star--6 {
+    top: 48%;
+    left: 14%;
+    animation: shootingStar 12.4s ease-in infinite;
+    animation-delay: 8.4s;
+}
+
+@keyframes shootingStar {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-32deg) scale(0.8);
+    }
+    7% {
+        opacity: 0.95;
+    }
+    20% {
+        opacity: 0;
+        transform: translate3d(-220px, 145px, 0) rotate(-32deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-220px, 145px, 0) rotate(-32deg) scale(0.8);
+    }
 }
 
 @keyframes shootingStar {
@@ -897,6 +1038,13 @@ footer ---------------*/
         line-height: 1.75;
         overflow-wrap: anywhere;
     }
+    .gallery-more {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto 72px;
+        padding: 0 40px;
+        justify-content: flex-end;
+    }
     .about img {
         display: block;
         width: 100%;
@@ -904,41 +1052,52 @@ footer ---------------*/
     }
 
     .floating-about {
-        top: auto;
-        left: auto;
-        right: 28px;
+        right: 24px;
         bottom: 32px;
-        width: 200px;
+        width: 180px;
     }
 
     .footer {
-        background-color: #f9f7f2;
+        background-color: transparent;
         color: #1a1a1a;
-        padding: 24px 40px 32px;
-        border-bottom: 1px solid #8c857b;
+        padding: 32px 40px 40px;
         text-align: left;
     }
 
+    /* アーチ線：SPと同じくらいの横幅に揃えて、上下にゆとりを作る */
     .footer__arch {
-        display: none;
+        display: block;
+        width: 100%;
+        max-width: 1040px; /* 広がりすぎ防止（SP感に近づけるなら 900px〜1040px くらい） */
+        margin: 0 auto 36px;
+        padding-bottom: 100px;
     }
 
+    .footer__arch img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* ナビとコピーライトは横並びのまま */
     .footer__inner {
         max-width: 1200px;
         margin: 0 auto;
         flex-direction: row-reverse;
         justify-content: space-between;
         align-items: center;
-        gap: 0;
+        gap: 24px;
     }
 
     .footer__nav ul {
         flex-direction: row;
-        gap: 32px;
+        gap: 40px;
     }
 
+    /* ナビ文字を大きくする */
     .footer__nav a {
-        font-size: 16px;
+        font-size: 20px; /* もう少し大きくしたいなら 22px〜24px に */
+        letter-spacing: 0.04em;
     }
 }
 /* =========================================
