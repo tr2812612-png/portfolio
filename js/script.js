@@ -101,6 +101,8 @@
 
     updateBook();
 })();
+
+// ===== 3. ローディング＆別ページ遷移処理 =====
 (() => {
     const loadingScreen = document.getElementById("loading-screen");
     const transitionEl = document.getElementById("page-transition");
@@ -134,23 +136,19 @@
         loadingScreen.style.transition = "none";
         loadingScreen.classList.add("is-hidden");
         loadingScreen.style.pointerEvents = "none";
-        // 次フレームで transition 設定を元に戻す
         requestAnimationFrame(() => {
             loadingScreen.style.transition = "";
         });
     };
 
-    // 別ページ遷移からこのページに着いたかどうかを確認
     const cameFromPageTransition =
         sessionStorage.getItem(TRANSITION_FLAG_KEY) === "1";
     if (cameFromPageTransition) {
         sessionStorage.removeItem(TRANSITION_FLAG_KEY);
     }
 
-    // 1. 初回ローディング（#loading-screen）の制御
     if (loadingScreen) {
         if (cameFromPageTransition) {
-            // ページ遷移で戻ってきたときは初回ローディングを出さない（ナマズちゃん遷移に任せる）
             hideLoadingImmediately();
         } else {
             const startTime = Date.now();
@@ -183,7 +181,6 @@
         }
     }
 
-    // 2. ページ遷移（#page-transition）の到着時演出
     if (transitionEl) {
         hideTransition();
 
@@ -204,7 +201,6 @@
         }
     }
 
-    // 3. 同一サイト内の別ページリンクをクリックしたときの出発時演出
     document.addEventListener("click", (e) => {
         if (!transitionEl || isNavigating) return;
 
@@ -262,7 +258,8 @@
         hideTransition();
     });
 })();
-// js/script.js に追記
+
+// ===== 4. フッター付近で .floating-about を隠す処理 =====
 (() => {
     const floatingAbout = document.querySelector(".floating-about");
     const footer = document.querySelector("footer.footer");

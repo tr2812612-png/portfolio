@@ -25,11 +25,6 @@
                 </span>
                 <span class="menu-label">Menu</span>
             </button>
-
-            <h1 class="hero">
-                <img src="images/sp-hero.png" alt="Rumi Nishizawa Portfolio" />
-            </h1>
-
             <nav class="menu" id="site-menu" aria-hidden="true" inert>
                 <button
                     class="menu-close"
@@ -71,20 +66,159 @@
         </header>
 
         <main>
-            <section class="subpage-section">
-                <h1>Profile</h1>
-                <p>自己紹介ページ（テスト用ひな形）</p>
-                <p>
-                    <a href="index.html">← Topへ戻る</a> /
-                    <a href="gallery.html">galleryへ →</a>
-                </p>
+            <section class="storybook-section" aria-labelledby="story-heading">
+                <div class="storybook-layout">
+                    <div class="storybook-aside">
+                        <h2 class="story-title" id="story-heading">
+                            <img src="images/1x/story-title.png" alt="STORY" />
+                        </h2>
+                        <p class="story-lead">
+                            デザインを学ぶ中で出会った、小さな物語。
+                        </p>
+                        <p class="story-guide">
+                            ページをクリック、または下のボタンでめくってみてください。
+                        </p>
+                    </div>
+
+                    <div class="storybook-wrap">
+                        <div
+                            class="book"
+                            id="storybook"
+                            aria-label="絵本ビューア"
+                        >
+                            <!-- 1枚目のシート：表紙（表） / 2ページ目（裏） -->
+                            <article class="sheet" data-sheet="0">
+                                <div class="face face--front">
+                                    <!-- 絵本画像を入れる場合は下のimgを有効にしてください -->
+                                    <!-- <img src="images/book/page-01.jpg" alt="表紙" /> -->
+                                    <div class="placeholder-page">
+                                        <p>タイトル絵本の表紙</p>
+                                        <img
+                                            src="images/namazu_4.png"
+                                            alt="テスト"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="face face--back">
+                                    <!-- <img src="images/book/page-02.jpg" alt="page-02" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/2p.webp"
+                                            alt="2ページ目（裏）"
+                                        />
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 2枚目のシート：3ページ目（表） / 4ページ目（裏） -->
+                            <article class="sheet" data-sheet="1">
+                                <div class="face face--front">
+                                    <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/3p.webp"
+                                            alt="page-03      "
+                                        />
+                                    </div>
+                                </div>
+                                <div class="face face--back">
+                                    <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/4p.webp"
+                                            alt="page-04"
+                                        />
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 3枚目のシート：5ページ目（表） / 6ページ目（裏） -->
+                            <article class="sheet" data-sheet="2">
+                                <div class="face face--front">
+                                    <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/5p.webp"
+                                            alt="page-05"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="face face--back">
+                                    <!-- <img src="images/book/page-04.jpg" alt="4ページ目" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/6p.webp"
+                                            alt="page-06"
+                                        />
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 4枚目のシート：7ページ目（表） / 8ページ目（裏） -->
+                            <article class="sheet" data-sheet="3">
+                                <div class="face face--front">
+                                    <!-- <img src="images/book/page-03.jpg" alt="3ページ目" /> -->
+                                    <div class="placeholder-page">
+                                        <img
+                                            src="images/1x/7p.webp"
+                                            alt="page-07"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="face face--back">
+                                    <!-- <img src="images/book/page-06.jpg" alt="裏表紙" /> -->
+                                    <div class="placeholder-page">
+                                        <span class="page-num">裏表紙</span>
+                                        <p>おしまい</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="book-controls">
+                            <button
+                                type="button"
+                                class="book-btn"
+                                id="prevPage"
+                                disabled
+                            >
+                                前のページ
+                            </button>
+                            <span class="book-status" id="pageStatus"
+                                >1 / 6</span
+                            >
+                            <button
+                                type="button"
+                                class="book-btn"
+                                id="nextPage"
+                            >
+                                次のページ
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
+
             <section class="about">
-                <!-- 右下に追従するAboutリンクボタン -->
-                <a href="#about" class="floating-about">
-                    <img src="images/1x/aboutpage-btn.png" alt="Aboutへ" />
-                </a>
+                <picture>
+                    <!-- PC（768px以上）で表示する画像 -->
+                    <source
+                        media="(min-width: 768px)"
+                        srcset="images/1x/pc-about.webp"
+                    />
+                    <!-- SP（768px未満）で表示する画像 -->
+                    <img src="images/1x/about-sp.webp" alt="自己紹介" />
+                    <p class="about-point">
+                        Webデザインを学んで感じたことなど、<br />
+                        絵本にまとめました。
+                    </p>
+                </picture>
             </section>
+            <!-- 右下に追従するAboutリンクボタン -->
+            <a href="#about" class="floating-about">
+                <img src="images/1x/aboutpage-btn.png" alt="Aboutへ" />
+            </a>
         </main>
 
         <footer class="footer">

@@ -15,7 +15,7 @@ html {
 
 body {
     margin: 0;
-    color: #111;
+    color: rgb(156, 123, 61);
     font-family: sans-serif;
     background: linear-gradient(
         180deg,
@@ -26,8 +26,9 @@ body {
     );
     background-attachment: fixed;
 }
-/* ---------------
-header ---------------*/
+/* =========================================
+header
+========================================= */
 .site-header {
     position: relative;
     padding-bottom: 150px;
@@ -41,7 +42,28 @@ header ---------------*/
     height: auto;
     margin: 150px auto;
 }
+.hero-summary {
+    max-width: 640px;
+    margin: -96px auto 48px;
+    padding: 0 20px;
+    color: #3a3147;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+.story-link-pill:hover {
+    transform: translateY(-2px);
+    background: #f5c84c;
+    box-shadow: 0 10px 22px rgba(245, 200, 76, 0.32);
+}
 
+.story-link-pill span {
+    transition: transform 0.25s ease;
+}
+
+.story-link-pill:hover span {
+    transform: translateX(4px);
+}
 /* ---------------
 メニューボタン ---------------*/
 .menu-button {
@@ -244,6 +266,21 @@ STORY ---------------*/
     width: min(100%, var(--book-max-width));
     margin: 0 auto;
 }
+.story-lead {
+    margin: 20px 0 12px;
+    color: #3a3147;
+    font-size: 16px;
+    line-height: 1.85;
+    text-align: center;
+}
+
+.story-guide {
+    margin: 0 0 24px;
+    color: #6b6178;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
 
 .book {
     position: relative;
@@ -298,12 +335,12 @@ STORY ---------------*/
 .placeholder-page {
     width: 100%;
     height: 100%;
-    padding: 20px;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    text-align: center;
-    gap: 8px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
 }
 
 .page-num {
@@ -362,9 +399,32 @@ Gallery(POP含む) - ベース設定
 .gallery h2 {
     font-size: 50px;
     margin: 0;
+    color: rgb(203, 184, 39);
+}
+h3 {
+    color: rgb(203, 184, 39);
 }
 .gallery p {
     margin: 0 auto 50px;
+}
+.gallery-item .img-box,
+.gallery-item .img-box img {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+.gallery-item .img-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition:
+        transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        filter 0.35s ease;
+}
+.gallery-item .img-box:hover img {
+    transform: translate(-5px, -5px);
+    filter: drop-shadow(6px 6px 12px rgba(120, 218, 212, 0.55));
 }
 .gallery,
 .pop {
@@ -398,7 +458,7 @@ Gallery(POP含む) - ベース設定
 .img-box:hover img,
 .pop-img:hover img {
     transform: translate(-5px, -5px);
-    filter: drop-shadow(6px 6px 12px rgba(245, 100, 120, 0.45));
+    filter: drop-shadow(6px 6px 12px rgba(120, 218, 212, 0.55));
 }
 
 .pop-item h3,
@@ -457,7 +517,7 @@ Gallery(POP含む) - ベース設定
     margin: 12px 0 56px;
 }
 
-.gallery-btn {
+.top-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -500,6 +560,15 @@ Gallery(POP含む) - ベース設定
 about ---------------*/
 .about {
     padding-bottom: 50px;
+}
+.about-point {
+    max-width: 640px;
+    margin: -96px auto 48px;
+    padding: 0 20px;
+    color: #3a3147;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
 }
 /* Aboutボタン（追従アイコン） */
 .floating-about {
@@ -938,8 +1007,35 @@ footer ---------------*/
         max-width: none;
         margin: 0;
     }
+    /* story-book */
+    .storybook-layout {
+        align-items: center;
+        gap: 48px;
+        max-width: 1120px;
+        margin: 0 auto;
+        position: relative;
+    }
+    /* 編集 */
+    .storybook-aside {
+        text-align: left;
+        position: absolute;
+        top: 20%;
+        left: 18%;
+    }
+    /* 編集 */
+    .story-title {
+        justify-content: flex-start;
+    }
+
+    .story-lead,
+    .story-guide {
+        max-width: 28ch;
+        text-align: left;
+    }
+
     .storybook-wrap {
         --book-max-width: 780px;
+        width: 100%;
         max-width: var(--book-max-width);
         padding-bottom: 80px;
     }
@@ -969,8 +1065,8 @@ footer ---------------*/
         margin-bottom: 88px;
     }
 
-    /* 左側：画像 */
     .gallery-item .img-box {
+        display: block;
         flex: 0 0 46%;
         max-width: 520px;
     }
@@ -995,12 +1091,12 @@ footer ---------------*/
     /* 説明文（p）をいいところで折り返す */
     .gallery-item .gallery-text p {
         margin: 0;
-        max-width: 44ch; /* ちょうどいい文字数で自然に折り返す */
+        max-width: 44ch;
         line-height: 1.85;
         overflow-wrap: anywhere;
     }
     /* 2つ目以降の gallery-item だけ左右を反転させる */
-    .gallery-item:nth-of-type(2n) {
+    .gallery .gallery-item:nth-child(even) {
         flex-direction: row-reverse;
     }
     .pop {
@@ -1093,6 +1189,15 @@ footer ---------------*/
         justify-content: space-between;
         align-items: center;
         gap: 24px;
+    }
+    .footer__nav {
+        width: auto;
+    }
+
+    .footer__nav ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
     }
 }
 /* =========================================
