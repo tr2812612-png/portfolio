@@ -279,3 +279,64 @@
 
     observer.observe(footer);
 })();
+$(function () {
+    var $wrap = $(".nav-wrap");
+    var $toggle = $(".menu-toggle");
+    var $menu = $("#card-dropdown-menu");
+    var hideTimer = null;
+
+    function openMenu() {
+        clearTimeout(hideTimer);
+        $menu.prop("hidden", false);
+        requestAnimationFrame(function () {
+            $menu.addClass("is-open");
+        });
+        $toggle.attr({
+            "aria-expanded": "true",
+            "aria-label": "メニューを閉じる",
+        });
+    }
+
+    function closeMenu() {
+        $menu.removeClass("is-open");
+        $toggle.attr({
+            "aria-expanded": "false",
+            "aria-label": "メニューを開く",
+        });
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+            if (!$menu.hasClass("is-open")) {
+                $menu.prop("hidden", true);
+            }
+        }, 230);
+    }
+
+    $toggle.on("click", function (e) {
+        e.stopPropagation();
+        if ($toggle.attr("aria-expanded") === "true") {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    $menu.on("click", "a", function () {
+        closeMenu();
+    });
+
+    $(document).on("click", function (e) {
+        if (
+            !$(e.target).closest($wrap).length &&
+            $toggle.attr("aria-expanded") === "true"
+        ) {
+            closeMenu();
+        }
+    });
+
+    $(document).on("keydown", function (e) {
+        if (e.key === "Escape" && $toggle.attr("aria-expanded") === "true") {
+            closeMenu();
+            $toggle.trigger("focus");
+        }
+    });
+});

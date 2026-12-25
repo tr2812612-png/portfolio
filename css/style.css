@@ -399,10 +399,10 @@ Gallery(POP含む) - ベース設定
 .gallery h2 {
     font-size: 50px;
     margin: 0;
-    color: rgb(203, 184, 39);
+    color: #4a3525;
 }
 h3 {
-    color: rgb(203, 184, 39);
+    color: #4a3525;
 }
 .gallery p {
     margin: 0 auto 50px;
@@ -458,7 +458,7 @@ h3 {
 .img-box:hover img,
 .pop-img:hover img {
     transform: translate(-5px, -5px);
-    filter: drop-shadow(6px 6px 12px rgba(120, 218, 212, 0.55));
+    filter: drop-shadow(6px 6px 12px rgba(245, 100, 120, 0.45));
 }
 
 .pop-item h3,
